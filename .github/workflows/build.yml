@@ -7,7 +7,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: unpack
         run: |
-          unzip -oq jarvisMVP.zip || true
+          for z in ./*.zip; do unzip -oq "$z"; done
           ls -R | head -40
           D=$(dirname "$(find . -name settings.gradle.kts | head -1)")
           echo "PROJ=$D" >> $GITHUB_ENV
